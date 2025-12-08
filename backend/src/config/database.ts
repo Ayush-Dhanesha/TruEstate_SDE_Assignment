@@ -14,20 +14,21 @@ const connectDB = async (): Promise<void> => {
   }
 
   // If already connected, return
-  if (mongoose.connection.readyState >= 1) {
+  if (mongoose.connection.readyState === 1) {
     return;
   }
 
-  // If a connection is already being established, wait for it
-  if (cachedPromise) {
+  // If connecting, wait for the existing promise
+  if (mongoose.connection.readyState === 2 && cachedPromise) {
     await cachedPromise;
     return;
   }
 
-  // Start a new connection
+  // If disconnected or other state, start a new connection
   cachedPromise = mongoose.connect(mongoURI, {
-    serverSelectionTimeoutMS: 5000, // Fail faster if network is down
+    serverSelectionTimeoutMS: 5000,
     socketTimeoutMS: 45000,
+    bufferCommands: false, // Disable buffering to fail fast if not connected
   });
 
   try {

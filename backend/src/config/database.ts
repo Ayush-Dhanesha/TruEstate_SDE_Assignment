@@ -9,6 +9,10 @@ let cachedPromise: Promise<typeof mongoose> | null = null;
 const connectDB = async (): Promise<void> => {
   const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/truestate_sales';
 
+  console.log('Connecting to MongoDB...');
+  console.log('URI defined:', !!process.env.MONGODB_URI);
+  console.log('Using URI:', mongoURI.includes('localhost') ? 'localhost' : 'Atlas (Masked)');
+
   if (!mongoURI) {
     throw new Error('MONGODB_URI is not defined');
   }

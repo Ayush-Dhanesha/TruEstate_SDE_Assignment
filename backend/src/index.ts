@@ -61,7 +61,8 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 // Start server only if not running in Vercel/Serverless environment
-if (process.env.NODE_ENV !== 'production') {
+// Vercel sets process.env.VERCEL to '1'
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`
 ╔════════════════════════════════════════════╗

@@ -25,7 +25,9 @@ app.use(requestLogger);
 // This ensures DB is connected before any route handler is executed
 app.use(async (_req, res, next) => {
   try {
+    console.log('Middleware: Ensuring DB connection...');
     await connectDB();
+    console.log('Middleware: DB connection ensured');
     next();
   } catch (error) {
     console.error('Database connection failed:', error);

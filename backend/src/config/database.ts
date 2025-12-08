@@ -12,45 +12,47 @@ let cachedPromise: Promise<typeof mongoose> | null = null;
 const connectDB = async (): Promise<void> => {
   const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/truestate_sales';
 
-  // Log connection attempt (be careful not to log full URI with password)
-  console.log('Connecting to MongoDB...');
-  console.log('Connection State:', mongoose.connection.readyState);
-
   if (!mongoURI) {
     throw new Error('MONGODB_URI is not defined');
   }
 
-  // If already connected, return
+  console.log(`MongoDB Connection State: ${mongoose.connection.readyState}`);
+
   if (mongoose.connection.readyState === 1) {
-    console.log('Using existing connection');
+    console.log('Already connected');
     return;
   }
 
-  // If connecting, wait for the existing promise
-  if (mongoose.connection.readyState === 2 && cachedPromise) {
-    console.log('Waiting for existing connection request...');
-    await cachedPromise;
-    return;
+  if (cachedPromise) {
+    console.log('Waiting for existing connection promise...');
+    try {
+      await cachedPromise;
+      if ((mongoose.connection.readyState as number) === 1) {
+        return;
+      }
+    } catch (e) {
+      console.error('Cached promise failed, retrying...');
+      cachedPromise = null;
+    }
   }
 
-  // If disconnected or other state, start a new connection
-  console.log('Starting new connection...');
+  console.log('Initiating new MongoDB connection...');
+  
   cachedPromise = mongoose.connect(mongoURI, {
     serverSelectionTimeoutMS: 5000,
     socketTimeoutMS: 45000,
-    bufferCommands: false, // Disable buffering to fail fast if not connected
-  })
-  .then((mongoose) => {
-    console.log('MongoDB Connected Successfully');
-    return mongoose;
-  })
-  .catch((error) => {
-    console.error('Error connecting to MongoDB:', error);
-    cachedPromise = null;
-    throw error;
+    family: 4,
+    bufferCommands: false,
   });
 
-  await cachedPromise;
+  try {
+    await cachedPromise;
+    console.log('MongoDB Connected Successfully');
+  } catch (error) {
+    cachedPromise = null;
+    console.error('Error connecting to MongoDB:', error);
+    throw error;
+  }
 };
 
 export default connectDB;

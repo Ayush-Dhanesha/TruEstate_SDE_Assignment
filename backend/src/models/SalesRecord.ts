@@ -32,6 +32,10 @@ const SalesRecordSchema: Schema = new Schema({
   storeLocation: { type: String, required: true },
   salespersonId: { type: String, required: true },
   employeeName: { type: String, required: true }
+}, {
+  timestamps: true,
+  bufferCommands: false, // Disable buffering for this model
+  autoCreate: false // Disable automatic creation of collection/indexes to prevent timeouts
 });
 
 // Add compound index for common filter combinations

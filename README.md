@@ -1,19 +1,27 @@
 # TruEstate SDE Assignment - Sales Management System
 
-## 1. Assessment Overview
+## 1. Overview
+This project is a full-stack MERN application designed to manage and visualize large-scale sales datasets. It features a robust backend capable of handling over 1 million records with efficient querying strategies and a responsive, modern frontend dashboard. The system emphasizes performance through server-side operations and provides a seamless user experience with URL-persisted state management.
 
-This project is a comprehensive solution to the TruEstate SDE Assignment, demonstrating a production-ready Full Stack application. It addresses the core challenge of **visualizing and managing large-scale datasets (1M+ records)** with a focus on performance, maintainability, and user experience.
+## 2. Tech Stack
+*   **Frontend**: React, TypeScript, Vite, Tailwind CSS, Recharts, React Router DOM.
+*   **Backend**: Node.js, Express, TypeScript, Mongoose.
+*   **Database**: MongoDB (Atlas) with compound and text indexing.
+*   **Deployment**: Vercel (Serverless Functions).
 
-**Key Deliverables Met:**
-*   **Scalability**: Implemented server-side pagination and MongoDB indexing to handle 1,000,000+ records with sub-second query times.
-*   **Data Integrity**: Strict TypeScript typing across Frontend and Backend ensures contract adherence and reduces runtime errors.
-*   **UX Excellence**: A responsive, "Premium Dark Mode" interface with instant feedback loops and URL-persisted state for shareability.
-*   **Code Quality**: Modular architecture with clear separation of concerns (Controller-Service-Model pattern).
+## 3. Search Implementation Summary
+Search is implemented using MongoDB's full-text search capabilities. A text index is created on `customerName`, `productName`, `employeeName`, `customerId`, and `phoneNumber`. On the frontend, user input is debounced (500ms) to prevent API flooding, ensuring efficient and relevant result retrieval without overloading the server.
 
----
+## 4. Filter Implementation Summary
+The application supports complex, multi-criteria filtering. Users can filter by categorical data (Region, Gender, Payment Method) using multi-select checkboxes and numerical/date data (Age, Date Range) using range selectors. These filters are applied on the backend using Mongoose aggregation pipelines to ensure speed and accuracy, even with large datasets.
 
-## 2. Project Structure
+## 5. Sorting Implementation Summary
+Sorting is handled server-side to ensure correctness across the entire dataset, not just the current page. Users can sort by any column (e.g., Date, Total Amount, Rating) in ascending or descending order. The backend dynamically constructs the sort object based on the request parameters, leveraging database indexes for optimal performance.
 
+## 6. Pagination Implementation Summary
+To handle large datasets efficiently, server-side pagination is implemented. The API accepts `page` and `pageSize` parameters, using MongoDB's `skip()` and `limit()` methods to return only the necessary data chunks. The frontend displays a pagination control that updates the URL, allowing users to navigate through millions of records seamlessly.
+
+## 7. Project Structure
 The codebase follows a monorepo-style structure for clear separation of Frontend and Backend concerns.
 
 ```text
@@ -45,44 +53,20 @@ root/
 └── README.md                 # Project Root Documentation
 ```
 
----
-
-## 3. Quick Start Guide
+## 8. Setup Instructions
 
 ### Prerequisites
-- **Node.js**: v16 or higher
-- **MongoDB**: Local instance or Atlas Connection String
+- Node.js (v16+)
+- MongoDB Atlas Connection String
 
-### Step 1: Backend Setup
-```bash
-cd backend
-npm install
-# The server will auto-seed 1M records if the database is empty
-npm run dev
-```
-*Server starts on port 3000*
+### Backend Setup
+1.  Navigate to `backend/`: `cd backend`
+2.  Install dependencies: `npm install`
+3.  Create `.env` file with `MONGODB_URI`.
+4.  Seed data (optional): `npm run seed`
+5.  Start server: `npm run dev`
 
-### Step 2: Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev
-```
-*Application opens at http://localhost:5173*
-
----
-
-## 4. Key Technical Features
-
-### Performance Optimization
--   **Server-Side Pagination**: Instead of sending 1MB+ of JSON, we send only requested chunks (e.g., 10 records), reducing network load.
--   **Compound Indexing**: MongoDB indexes on `[region, date]` and `text` indexes allow for O(log n) search complexity.
-
-### Advanced Filtering
--   **Multi-Select**: Users can filter by multiple regions or categories simultaneously (e.g., "North" OR "South").
--   **Range Filtering**: Precise control over Age and Date ranges using `$gte` and `$lte` operators.
-
-### Modern UI/UX
--   **URL Synchronization**: All filter states are stored in the URL. Refreshing the page restores the exact view.
--   **Debounced Search**: Prevents API flooding by waiting for user input to settle before querying.
--   **Skeleton Loading**: Provides visual continuity during data fetching.
+### Frontend Setup
+1.  Navigate to `frontend/`: `cd frontend`
+2.  Install dependencies: `npm install`
+3.  Start application: `npm run dev`

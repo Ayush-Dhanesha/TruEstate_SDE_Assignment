@@ -9,9 +9,6 @@ import connectDB from './config/database';
 // Load environment variables
 dotenv.config();
 
-// Connect to Database
-connectDB();
-
 // Create Express application
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
@@ -23,6 +20,21 @@ app.use(express.urlencoded({ extended: true }));
 
 // Request logging
 app.use(requestLogger);
+
+// Database Connection Middleware
+// This ensures DB is connected before any route handler is executed
+app.use(async (_req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Database connection failed:', error);
+    res.status(500).json({ 
+      error: 'Database connection failed', 
+      details: error instanceof Error ? error.message : 'Unknown error' 
+    });
+  }
+});
 
 // API routes
 app.use('/api', routes);

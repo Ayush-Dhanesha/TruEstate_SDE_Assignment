@@ -16,34 +16,35 @@ This project is a comprehensive solution to the TruEstate SDE Assignment, demons
 
 The codebase follows a monorepo-style structure for clear separation of Frontend and Backend concerns.
 
-\\\	ext
+```text
 root/
-+-- backend/                  # Node.js + TypeScript + Express API
-�   +-- src/
-�   �   +-- controllers/      # Request Handlers (Input parsing, Response formatting)
-�   �   +-- services/         # Business Logic (Complex filtering, Aggregation)
-�   �   +-- models/           # Mongoose Schemas & Types
-�   �   +-- routes/           # API Route Definitions
-�   �   +-- utils/            # Shared Utilities (Validation, Query Helpers)
-�   �   +-- index.ts          # Application Entry Point
-�   +-- package.json
-�   +-- README.md             # Detailed API Documentation
-�
-+-- frontend/                 # React + TypeScript + Vite
-�   +-- src/
-�   �   +-- components/       # Reusable UI Components (Atomic Design)
-�   �   +-- pages/            # Route Views (Dashboard, Layouts)
-�   �   +-- loaders/          # Data Fetching (React Router v6)
-�   �   +-- hooks/            # Custom Hooks (useDebounce, etc.)
-�   �   +-- services/         # API Client Layer
-�   �   +-- styles/           # Tailwind & Global CSS
-�   +-- package.json
-�   +-- README.md             # Detailed UI Documentation
-�
-+-- docs/
-�   +-- architecture.md       # In-depth System Design & Decision Log
-+-- README.md                 # Project Root Documentation
-\\\`n
+├── backend/                  # Node.js + TypeScript + Express API
+│   ├── src/
+│   │   ├── controllers/      # Request Handlers (Input parsing, Response formatting)
+│   │   ├── services/         # Business Logic (Complex filtering, Aggregation)
+│   │   ├── models/           # Mongoose Schemas & Types
+│   │   ├── routes/           # API Route Definitions
+│   │   ├── utils/            # Shared Utilities (Validation, Query Helpers)
+│   │   └── index.ts          # Application Entry Point
+│   ├── package.json
+│   └── README.md             # Detailed API Documentation
+│
+├── frontend/                 # React + TypeScript + Vite
+│   ├── src/
+│   │   ├── components/       # Reusable UI Components (Atomic Design)
+│   │   ├── pages/            # Route Views (Dashboard, Layouts)
+│   │   ├── loaders/          # Data Fetching (React Router v6)
+│   │   ├── hooks/            # Custom Hooks (useDebounce, etc.)
+│   │   ├── services/         # API Client Layer
+│   │   └── styles/           # Tailwind & Global CSS
+│   ├── package.json
+│   └── README.md             # Detailed UI Documentation
+│
+├── docs/
+│   └── architecture.md       # In-depth System Design & Decision Log
+└── README.md                 # Project Root Documentation
+```
+
 ---
 
 ## 3. Quick Start Guide
@@ -53,19 +54,21 @@ root/
 - **MongoDB**: Local instance or Atlas Connection String
 
 ### Step 1: Backend Setup
-\\\ash
+```bash
 cd backend
 npm install
 # The server will auto-seed 1M records if the database is empty
 npm run dev
-\\\`n*Server starts on port 3000*
+```
+*Server starts on port 3000*
 
 ### Step 2: Frontend Setup
-\\\ash
+```bash
 cd frontend
 npm install
 npm run dev
-\\\`n*Application opens at http://localhost:5173*
+```
+*Application opens at http://localhost:5173*
 
 ---
 
@@ -73,11 +76,11 @@ npm run dev
 
 ### Performance Optimization
 -   **Server-Side Pagination**: Instead of sending 1MB+ of JSON, we send only requested chunks (e.g., 10 records), reducing network load.
--   **Compound Indexing**: MongoDB indexes on \[region, date]\ and \	ext\ indexes allow for O(log n) search complexity.
+-   **Compound Indexing**: MongoDB indexes on `[region, date]` and `text` indexes allow for O(log n) search complexity.
 
 ### Advanced Filtering
 -   **Multi-Select**: Users can filter by multiple regions or categories simultaneously (e.g., "North" OR "South").
--   **Range Filtering**: Precise control over Age and Date ranges using \$gte\ and \$lte\ operators.
+-   **Range Filtering**: Precise control over Age and Date ranges using `$gte` and `$lte` operators.
 
 ### Modern UI/UX
 -   **URL Synchronization**: All filter states are stored in the URL. Refreshing the page restores the exact view.
